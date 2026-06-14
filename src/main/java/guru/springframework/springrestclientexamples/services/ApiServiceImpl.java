@@ -1,6 +1,5 @@
 package guru.springframework.springrestclientexamples.services;
 
-import guru.springframework.api.domain.User;
 import guru.springframework.api.domain.UserData;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

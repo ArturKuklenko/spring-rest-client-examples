@@ -30,11 +30,12 @@ public class UserController {
     @PostMapping("/users")
     public String formPost(Model model, ServerWebExchange serverWebExchange){
 
-        MultiValueMap<String, String> map = serverWebExchange.getFormData().block();
+        //MultiValueMap<String, String> map = serverWebExchange.getFormData().block();
 
-        Integer limit = new Integer(map.get("limit").get(0));
+        //Integer limit = new Integer(map.get("limit").get(0));
+        Integer limit = 3;
 
-        log.debug("Received Limit value: " + limit);
+                log.debug("Received Limit value: " + limit);
         //default if null or zero
         if(limit == null || limit == 0){
             log.debug("Setting limit to default of 10");

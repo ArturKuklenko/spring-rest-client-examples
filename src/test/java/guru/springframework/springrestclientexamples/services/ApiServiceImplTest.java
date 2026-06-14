@@ -1,5 +1,6 @@
 package guru.springframework.springrestclientexamples.services;
 
+import guru.springframework.api.domain.User;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;

@@ -1,11 +1,13 @@
 package guru.springframework.springrestclientexamples.services;
 
+import guru.springframework.api.domain.User;
 import guru.springframework.api.domain.UserData;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -28,9 +30,10 @@ public class ApiServiceImpl implements  ApiService {
 
         UriComponentsBuilder uriBuilder = UriComponentsBuilder
                 .fromUriString(api_url)
-                .queryParam("limit", limit);
+                .queryParam("_limit", limit);
+        String uri = uriBuilder.toUriString();
 
-        UserData userData = restTemplate.getForObject(uriBuilder.toUriString(), UserData.class);
-        return userData.getData();
+        User[] users = restTemplate.getForObject(uri, User[].class);
+        return Arrays.asList(users);
     }
 }
